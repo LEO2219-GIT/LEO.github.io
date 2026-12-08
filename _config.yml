@@ -3,8 +3,8 @@ description: Box writeups, cheatsheets and reflections from my road to OSCP.
 # Change these two lines to match your GitHub username / repo name.
 # For a site at https://USERNAME.github.io (repo named USERNAME.github.io) leave baseurl empty.
 # For a site at https://USERNAME.github.io/oscp-journey set baseurl: "/oscp-journey".
-url: "https://USERNAME.github.io"
-baseurl: ""
+url: "https://leo2219-git.github.io"
+baseurl: "/LEO.github.io"
 
 remote_theme: just-the-docs/just-the-docs@v0.10.1
 plugins:
@@ -19,7 +19,7 @@ back_to_top_text: "Back to top"
 
 aux_links:
   "GitHub":
-    - "https://github.com/USERNAME"
+    - "https://github.com/LEO2219-GIT"
 aux_links_new_tab: true
 
 footer_content: "Notes are for educational use on lab machines I was authorised to attack."
