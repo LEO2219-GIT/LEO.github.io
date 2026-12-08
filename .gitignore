@@ -1,0 +1,9 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+vendor/
+Gemfile.lock
+.bundle/
+# never commit real loot
+*.key
+id_rsa*
