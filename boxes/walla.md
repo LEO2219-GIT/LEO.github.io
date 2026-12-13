@@ -141,6 +141,38 @@ id
 {: .lesson }
 > A `sudo` rule that points at a script in a **writable path** is game over — it doesn't matter what the script originally does. Always check the ownership and permissions of *the file* a privileged command runs, not just the command. `ls -l /home/walter/wifi_reset.py` tells you everything.
 
+## In the wild
+
+This box isn't just a lab puzzle — every step maps to a real class of attack that has caused real damage.
+
+### RaspAP has a history of remote code execution
+
+The foothold here was default creds + a built-in console, but RaspAP itself has shipped genuine, CVE-rated remote code execution bugs:
+
+| CVE | Type | Impact | Affected |
+|:----|:-----|:-------|:---------|
+| [CVE-2021-33357](https://nvd.nist.gov/vuln/detail/CVE-2021-33357) | **Unauthenticated** command injection (`iface` in `get_netcfg.php`) | **CVSS 10.0** — critical, runs commands with no login | prior to 2.6.6 |
+| [CVE-2022-39986](https://nvd.nist.gov/vuln/detail/CVE-2022-39986) | **Unauthenticated** command injection (`cfg_id`, OpenVPN) | Runs commands **as root**, no credentials needed | 2.8.0–2.8.7 |
+| [CVE-2026-24788](https://nvd.nist.gov/vuln/detail/CVE-2026-24788) | Authenticated OS command injection | Arbitrary OS commands for any logged-in user | prior to 3.3.6 |
+
+{: .note }
+> Researchers at Checkmarx [chained multiple RaspAP flaws](https://checkmarx.com/blog/chained-raspap-vulnerabilities-grant-root-level-access/) to go from no access to **root** on the device. The box's "log in with defaults, then run a command" path is the hand-done version of exactly that.
+
+### Default credentials: how the internet broke in 2016
+
+The login that let me in — `admin:secret` — is the same weakness behind one of the largest attacks in internet history. The **Mirai** botnet spread by trying a list of ~60 factory-default username/password pairs against internet-exposed IoT devices, and compromised **over 600,000** of them.
+
+On **21 October 2016**, Mirai-infected cameras and routers were pointed at the DNS provider **Dyn** in a DDoS peaking around **1.2 Tbps** — at the time the largest ever recorded. The collateral damage took **Twitter, Netflix, Reddit, Spotify, GitHub and PayPal** offline for much of the US east coast and Europe. The owners of the devices never knew their hardware was part of it.
+
+{: .warning }
+> Default credentials aren't a lab convenience — they're a live, internet-scale liability. The first thing I do with any known software is check whether it ships with a documented default login.
+
+### Writable root-run scripts: the quiet privesc
+
+The root here came from a `sudo` rule pointing at a script in a writable directory. This rarely gets its own CVE — it's a *deployment mistake*, not a software bug — which is exactly why it's so common and so dangerous. It's one of the first things automated enumeration tools (LinPEAS, `pspy`) flag, and a staple of real post-exploitation: if an attacker can edit a file that root executes, the attacker *is* root. The lesson generalises far beyond this box.
+
+**Sources:** [NVD — RaspAP CVEs](https://nvd.nist.gov/vuln/detail/CVE-2022-39986) · [Checkmarx: chained RaspAP → root](https://checkmarx.com/blog/chained-raspap-vulnerabilities-grant-root-level-access/) · [Cloudflare: inside the Mirai IoT botnet](https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis) · [Rapid7: Mirai FAQ](https://www.rapid7.com/blog/post/2016/10/25/mirai-faq-when-iot-attacks/)
+
 ## Reflection
 
 | What | Takeaway |
