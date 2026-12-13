@@ -1,0 +1,275 @@
+// Visual polish layer — imported last, so it has the final say on CSS.
+// Pairs with the "tech" color scheme.
+
+$accent-cyan: #4fd6e0;
+$accent-violet: #7c6cf0;
+$accent-green: #34d399;
+$grad: linear-gradient(135deg, #4fd6e0 0%, #7c6cf0 100%);
+
+// ---------------------------------------------------------------------------
+// Base feel
+// ---------------------------------------------------------------------------
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(900px circle at 85% -10%, rgba(124, 108, 240, 0.10), transparent 45%),
+    radial-gradient(700px circle at 0% 0%, rgba(79, 214, 224, 0.08), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6, .text-alpha, .text-beta, .text-gamma {
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+// Links: subtle animated underline
+.main-content a:not(.btn) {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 0.2s ease, color 0.2s ease;
+  &:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sidebar / nav
+// ---------------------------------------------------------------------------
+.side-bar {
+  border-right: 1px solid #141c28;
+  background-image: linear-gradient(180deg, #0c121c 0%, #0a0e16 100%);
+}
+
+.site-title {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+.nav-list .nav-list-item .nav-list-link {
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  &:hover {
+    background-color: rgba(79, 214, 224, 0.07);
+  }
+  &.active {
+    background-color: rgba(79, 214, 224, 0.10);
+    box-shadow: inset 2px 0 0 $accent-cyan;
+    color: #eaf2f8;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons
+// ---------------------------------------------------------------------------
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid #243040;
+  box-shadow: none;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary {
+  background: $grad !important;
+  border: 0;
+  color: #04121a !important;
+  &:hover {
+    box-shadow: 0 6px 22px rgba(79, 214, 224, 0.28);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Code
+// ---------------------------------------------------------------------------
+div.highlighter-rouge,
+figure.highlight,
+pre.highlight {
+  border-radius: 10px;
+}
+
+div.highlighter-rouge {
+  border: 1px solid #16202e;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02),
+    0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+code.language-plaintext.highlighter-rouge {
+  background-color: rgba(79, 214, 224, 0.10);
+  color: #9be8ef;
+  border-radius: 5px;
+  padding: 0.14em 0.4em;
+}
+
+// ---------------------------------------------------------------------------
+// Tables
+// ---------------------------------------------------------------------------
+.main-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #192330;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  th, td { border: 0; border-bottom: 1px solid #141d28; }
+  thead th {
+    background: #111a27;
+    color: #dfe8f2;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+  tbody tr {
+    background: transparent;
+    transition: background-color 0.15s ease;
+    &:hover { background: rgba(79, 214, 224, 0.045); }
+    &:last-child td { border-bottom: 0; }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Callouts: a touch more contrast + glow
+// ---------------------------------------------------------------------------
+.callout {
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
+}
+
+// ---------------------------------------------------------------------------
+// Landing page components
+// ---------------------------------------------------------------------------
+.hero {
+  padding: 2.4rem 0 1.2rem;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $mono-font-family;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent-cyan;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(79, 214, 224, 0.3);
+  border-radius: 999px;
+  background: rgba(79, 214, 224, 0.06);
+}
+
+.hero-title {
+  font-size: 3rem;
+  line-height: 1.05;
+  font-weight: 700;
+  margin: 1rem 0 0.6rem;
+  background: linear-gradient(120deg, #ffffff 10%, #9be8ef 55%, #b9acff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: #a9b4c2;
+  max-width: 44rem;
+  margin-bottom: 1.4rem;
+}
+
+@media (max-width: 50rem) {
+  .hero-title { font-size: 2.2rem; }
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0;
+}
+
+.feature-card {
+  position: relative;
+  padding: 1.2rem 1.2rem 1.3rem;
+  border: 1px solid #1a2433;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0f1724 0%, #0b111b 100%);
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: $grad;
+    opacity: 0.8;
+  }
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #26384d;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  }
+  .fc-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+  h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+    color: #eef4fb;
+  }
+  p {
+    margin: 0;
+    color: #98a4b3;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.8rem;
+  margin: 1.6rem 0;
+}
+
+.stat {
+  border: 1px solid #1a2433;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  background: #0d1420;
+  .stat-num {
+    display: block;
+    font-family: $mono-font-family;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: $accent-cyan;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8692a3;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Scrollbar
+// ---------------------------------------------------------------------------
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #26323f transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: #222d3a;
+  border-radius: 999px;
+  border: 2px solid #0a0e16;
+}
+::-webkit-scrollbar-thumb:hover { background: #2e3b4a; }

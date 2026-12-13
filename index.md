@@ -4,30 +4,56 @@ layout: home
 nav_order: 1
 ---
 
-# My OSCP Journey
-{: .fs-9 }
+<div class="hero" markdown="0">
+  <span class="hero-kicker">◆ Offensive Security · OSCP</span>
+  <h1 class="hero-title">Breaking boxes,<br>one root shell at a time.</h1>
+  <p class="hero-sub">Step-by-step guides to the practice machines I've rooted, the commands I keep reusing, and honest notes on what each box taught me on the road to OSCP.</p>
+</div>
 
-Step-by-step guides to the practice boxes I've rooted, the commands I keep reusing, and honest notes on what each box taught me.
-{: .fs-6 .fw-300 }
-
-[Start with the boxes](boxes/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Explore the boxes](boxes/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Open the cheatsheet](cheatsheet){: .btn .fs-5 .mb-4 .mb-md-0 }
+
+<div class="stat-row" markdown="0">
+  <div class="stat"><span class="stat-num">2</span><span class="stat-label">Boxes rooted</span></div>
+  <div class="stat"><span class="stat-num">2</span><span class="stat-label">Linux</span></div>
+  <div class="stat"><span class="stat-num">0</span><span class="stat-label">Windows</span></div>
+  <div class="stat"><span class="stat-num">0</span><span class="stat-label">Active Directory</span></div>
+</div>
 
 ---
 
 ## How each guide is laid out
 
-Every box follows the same path, so it's easy to compare them:
+Every box follows the same path, so they're easy to compare:
 
-1. **Recon:** what's running and what stands out
-2. **Foothold:** how I got my first shell
-3. **Privilege escalation:** how I went from user to root
-4. **Reflection:** what worked, what didn't, and what I'll do differently next time
+<div class="feature-grid" markdown="0">
+  <div class="feature-card">
+    <div class="fc-icon">🔍</div>
+    <h3>Recon</h3>
+    <p>What's running, what stands out, and the scan that actually mattered.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">🐚</div>
+    <h3>Foothold</h3>
+    <p>How I landed the first shell — the service, the flaw, the payload.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">⬆️</div>
+    <h3>Privilege escalation</h3>
+    <p>The path from a low-priv user all the way to root.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">📝</div>
+    <h3>Reflection</h3>
+    <p>What worked, what didn't, and what I'll do faster next time.</p>
+  </div>
+</div>
 
-## Latest box
+## Latest boxes
 
 | Box | Platform | Difficulty | Key techniques |
 |:----|:---------|:-----------|:---------------|
+| [Walla](boxes/walla) | Proving Grounds | Intermediate | RaspAP default creds, web console RCE, writable `sudo` script |
 | [OnSystemShellDredd](boxes/onsystemshelldredd) | Proving Grounds Play | Easy | Anonymous FTP, exposed SSH key, SUID `cpulimit` |
 
 {: .note }

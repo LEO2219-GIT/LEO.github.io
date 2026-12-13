@@ -1,0 +1,29 @@
+// "tech" — a modern dark scheme for the OSCP journey site.
+// Fully self-contained (literal values) so it builds reliably under the
+// GitHub Pages classic build with a remote theme, regardless of import order.
+
+// Typography
+$body-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  Roboto, Helvetica, Arial, sans-serif;
+$mono-font-family: "JetBrains Mono", "SFMono-Regular", Consolas,
+  "Liberation Mono", Menlo, monospace;
+
+// Surfaces
+$body-background-color: #0a0e16;
+$sidebar-color: #0b1119;
+$search-background-color: #0e1521;
+$table-background-color: #0e1521;
+$code-background-color: #0e1623;
+$base-button-color: #121a26;
+$feedback-color: #0b1119;
+
+// Text
+$body-text-color: #c3ccd9;
+$body-heading-color: #f2f6fc;
+$nav-child-link-color: #96a3b5;
+$search-result-preview-color: #8692a3;
+
+// Accents / lines
+$link-color: #4fd6e0;
+$btn-primary-color: #2bb6c4;
+$border-color: #1b2533;
