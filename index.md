@@ -58,3 +58,15 @@ Every box follows the same path, so they're easy to compare:
 
 {: .note }
 > I only write up publicly available practice machines, such as Proving Grounds Play, HackTheBox and TryHackMe. I don't publish anything from the OffSec course labs or the exam.
+
+## Beyond the labs
+
+Boxes are practice — these are the longer-form things I've built or helped build.
+
+<div class="feature-grid" markdown="0">
+  <div class="feature-card">
+    <div class="fc-icon">🔐</div>
+    <h3><a href="projects/pqc-vulnerability-assessor">PQC Vulnerability Assessor</a></h3>
+    <p>A multi-agent AI system that audits post-quantum cryptography libraries and <em>proves</em> its findings — with no model allowed to grade its own work. My part: cross-backend reviewer independence.</p>
+  </div>
+</div>
