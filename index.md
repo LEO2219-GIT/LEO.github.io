@@ -97,8 +97,18 @@ The parts of the site I use on every box — the process, the commands, the idea
     <p>The tools I actually reach for, and when I pick one over another.</p>
   </div>
   <div class="feature-card">
+    <div class="fc-icon">🔌</div>
+    <h3><a href="ports-and-services">Ports &amp; services</a></h3>
+    <p>"I see port X, now what?" — the first move for every common service.</p>
+  </div>
+  <div class="feature-card">
     <div class="fc-icon">📚</div>
     <h3><a href="resources">Resources</a></h3>
     <p>Curated references, wordlists and practice platforms — only things I've used.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">📖</div>
+    <h3><a href="glossary">Glossary</a></h3>
+    <p>Plain-English definitions for the jargon in writeups and forums.</p>
   </div>
 </div>
