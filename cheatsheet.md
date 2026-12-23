@@ -55,12 +55,43 @@ find / -user root -perm /4000 2>/dev/null # SUID binaries
 {: .tip }
 > Whenever an unusual binary shows up as SUID or in `sudo -l`, check GTFOBins before anything else. It's the fastest path on a lot of easy and medium Linux boxes.
 
-## Windows privilege escalation — SeBackupPrivilege
+## Windows privilege escalation — abusing privileges
 
-`SeBackupPrivilege` lets an account read *any* file on the system, bypassing ACLs, so the OS can back it up. If a user holds it (check with `whoami /priv`), that read-anything power is enough to copy the files Windows normally keeps locked — the password hives — and crack or pass the hashes they contain. Classic on Windows boxes where you land as a service or backup-operator account that isn't a full admin.
+`whoami /priv` is the **first thing to run on any Windows foothold**. Service, IIS, SQL and backup accounts often look unprivileged but hold one token that is a direct road to SYSTEM. If a privilege is listed — even as *Disabled* — you can almost always enable it from your own session, so treat the whole list as live.
+
+```powershell
+whoami /priv
+```
 
 {: .warning }
-> Authorised targets only — practice labs or systems you own. Dumping credential stores on anything else is a crime, not a cheatsheet entry.
+> Authorised targets only — practice labs or systems you own. Dumping credential stores or loading drivers on anything else is a crime, not a cheatsheet entry.
+
+### Every token that matters
+
+| Privilege | What it grants | Road to SYSTEM |
+|:----------|:---------------|:---------------|
+| **SeImpersonatePrivilege** | Impersonate a client token | **Potato attacks** — PrintSpoofer, GodPotato, RoguePotato, JuicyPotatoNG (JuicyPotato pre-1809). The classic service-account escalation. |
+| **SeAssignPrimaryTokenPrivilege** | Assign a primary token to a process | Same potato/token tooling as SeImpersonate |
+| **SeDebugPrivilege** | Open *any* process | Dump LSASS (`procdump -ma lsass.exe`, mimikatz) for creds, or inject into / migrate to a SYSTEM process |
+| **SeBackupPrivilege** | Read *any* file (ACL bypass) | Copy SAM/SYSTEM or NTDS.dit → secretsdump → pass-the-hash *(worked example below)* |
+| **SeRestorePrivilege** | Write *any* file / registry key | Overwrite a service binary or a hijackable DLL, or set an `Image File Execution Options` debugger, then restart it as SYSTEM |
+| **SeTakeOwnershipPrivilege** | Take ownership of any object | Own a SYSTEM-writable file (e.g. a service DLL, `utilman.exe`), grant yourself write, replace it |
+| **SeLoadDriverPrivilege** | Load a kernel driver | Load a known-vulnerable signed driver (e.g. `Capcom.sys`) via `EoPLoadDriver` → kernel code exec |
+| **SeManageVolumePrivilege** | Full volume access | `SeManageVolumeExploit` → write to `C:\` → DLL hijack → SYSTEM |
+| **SeCreateTokenPrivilege** | Forge arbitrary tokens | Build a SYSTEM token directly (mimikatz / `NtCreateToken`) |
+| **SeTcbPrivilege** | Act as part of the OS | Craft a token with LocalSystem group membership |
+| **SeEnableDelegationPrivilege** | Mark accounts trusted for delegation (DC) | Kerberos delegation abuse across the domain |
+
+{: .tip }
+> If you see **SeImpersonatePrivilege** on a service account, reach for a Potato first — it's the single most common Windows privesc on CTF and real boxes. Full abuse recipes for every token are on [Priv2Admin](https://github.com/gtworek/Priv2Admin) and [HackTricks](https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.html); living-off-the-land binaries on [LOLBAS](https://lolbas-project.github.io/).
+
+Lower-value tokens worth noting: **SeSecurityPrivilege** (read/clear the Security event log — covering tracks), and **SeShutdownPrivilege** / **SeRemoteShutdownPrivilege** (reboot, occasionally useful to trigger a DLL reload).
+
+---
+
+### Worked example: SeBackupPrivilege → domain hashes
+
+`SeBackupPrivilege` lets an account read *any* file on the system, bypassing ACLs, so the OS can back it up. That read-anything power is enough to copy the files Windows normally keeps locked — the password hives — and crack or pass the hashes they contain.
 
 **Enable the privilege** (upload the helper DLLs first, e.g. via `evil-winrm`'s `upload`):
 
@@ -119,9 +150,6 @@ No cracking needed — authenticate with the NTLM hash directly:
 ```bash
 evil-winrm -u Administrator -H <NTLM_hash> -i <IP>
 ```
-
-{: .tip }
-> `whoami /priv` is the first thing to run on any Windows foothold. `SeBackupPrivilege`, `SeRestorePrivilege`, `SeTakeOwnershipPrivilege` and `SeImpersonatePrivilege` are all direct roads to SYSTEM — most of them documented on [LOLBAS](https://lolbas-project.github.io/) and the [Priv2Admin](https://github.com/gtworek/Priv2Admin) list.
 
 ## Flags
 
