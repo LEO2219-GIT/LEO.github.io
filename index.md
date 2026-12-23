@@ -70,3 +70,35 @@ Boxes are practice — these are the longer-form things I've built or helped bui
     <p>A multi-agent AI system that audits post-quantum cryptography libraries and <em>proves</em> its findings — with no model allowed to grade its own work. My part: cross-backend reviewer independence.</p>
   </div>
 </div>
+
+## Reference & learning
+
+The parts of the site I use on every box — the process, the commands, the ideas behind them, and where to go next.
+
+<div class="feature-grid" markdown="0">
+  <div class="feature-card">
+    <div class="fc-icon">🧭</div>
+    <h3><a href="methodology">Methodology</a></h3>
+    <p>The repeatable loop behind every box: recon → enumerate → foothold → escalate → pivot → document.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">⚡</div>
+    <h3><a href="cheatsheet">Cheatsheet</a></h3>
+    <p>Full phase-by-phase command reference — scanning through Active Directory and pivoting.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">💡</div>
+    <h3><a href="concepts/">Concepts</a></h3>
+    <p>The <em>why</em>: hashing &amp; pass-the-hash, the AD attack path, buffer overflows, pivoting.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">🧰</div>
+    <h3><a href="tools">Toolkit</a></h3>
+    <p>The tools I actually reach for, and when I pick one over another.</p>
+  </div>
+  <div class="feature-card">
+    <div class="fc-icon">📚</div>
+    <h3><a href="resources">Resources</a></h3>
+    <p>Curated references, wordlists and practice platforms — only things I've used.</p>
+  </div>
+</div>

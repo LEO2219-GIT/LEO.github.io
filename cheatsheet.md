@@ -230,6 +230,41 @@ ss -tlnp                                  # internal-only services to pivot to
 {: .tip }
 > Whenever an unusual binary shows up as SUID or in `sudo -l`, check [GTFOBins](https://gtfobins.github.io/) before anything else. A writable cron job, a writable `PATH` entry, or a `sudo` rule on a script in a writable directory are the other fast paths on easy/medium Linux boxes.
 
+## Windows local enumeration
+
+Before privesc, get the lie of the land. Run the automated tool, but know the manual commands for when you can't drop a binary.
+
+```powershell
+# Automated
+.\winPEASany.exe
+
+# Who am I, and what can I do
+whoami /all                       # groups + privileges in one shot
+net user; net localgroup administrators
+
+# System + patch level (feed to a kernel-exploit search)
+systeminfo
+wmic qfe get HotFixID             # installed patches
+
+# Services with weak configs
+sc qc <service>                   # binary path — unquoted? writable?
+wmic service get name,pathname,startmode | findstr /i "auto" | findstr /i /v "c:\windows"
+accesschk.exe -uwcqv "Users" *    # services users can modify (Sysinternals)
+
+# Credentials lying around
+reg query HKLM /f password /t REG_SZ /s
+findstr /si password *.xml *.ini *.txt *.config
+cmdkey /list                      # saved creds → runas /savecred
+dir /b /s unattend.xml; type C:\Windows\Panther\Unattend.xml
+
+# Network / what else is reachable
+ipconfig /all; route print; arp -a
+netstat -ano | findstr LISTENING
+```
+
+{: .tip }
+> Three fast Windows wins to check first: **unquoted service paths** with a writable folder, **`AlwaysInstallElevated`** set in the registry (`reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer`), and **saved credentials** (`cmdkey /list` → `runas /savecred`).
+
 ## Windows privilege escalation — abusing privileges
 
 `whoami /priv` is the **first thing to run on any Windows foothold**. Service, IIS, SQL and backup accounts often look unprivileged but hold one token that is a direct road to SYSTEM. If a privilege is listed — even as *Disabled* — you can almost always enable it from your own session, so treat the whole list as live.
