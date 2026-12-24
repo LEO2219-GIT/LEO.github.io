@@ -33,6 +33,8 @@ Your input reaches a database query unescaped, so you can change the query's mea
 - **Automate:** `sqlmap -u "...?id=1" --batch --dbs` (but understand the manual version first).
 - **Fix:** parameterised queries / prepared statements. Never string-concatenate input into SQL.
 
+→ Full breakdown of the payloads and every SQLi type: [SQL injection deep-dive](sql-injection).
+
 ## Cross-site scripting (XSS)
 
 Your input is reflected into a page and runs as JavaScript in *another user's* browser.

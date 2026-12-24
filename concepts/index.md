@@ -13,6 +13,7 @@ The *why* behind the commands. These are the ideas I kept having to look up unti
 |:--------|:--------------|
 | [Networking primer](networking-primer) | Ports, TCP/IP and subnets — so scans make sense |
 | [Web vulnerabilities](web-vulnerabilities) | The classes that get you onto a box, and how they're fixed |
+| [SQL injection deep-dive](sql-injection) | The auth-bypass payload list explained, and every SQLi type |
 | [Linux privilege escalation](linux-privilege-escalation) | Every common vector from user to root |
 | [Hashing, cracking & pass-the-hash](hashing-and-cracking) | Why the hash is often as good as the password |
 | [Active Directory attack path](active-directory) | How one domain user becomes Domain Admin |
