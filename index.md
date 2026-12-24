@@ -107,6 +107,11 @@ The parts of the site I use on every box — the process, the commands, the idea
     <p>Curated references, wordlists and practice platforms — only things I've used.</p>
   </div>
   <div class="feature-card">
+    <div class="fc-icon">🎯</div>
+    <h3><a href="mitre-attack">MITRE ATT&amp;CK</a></h3>
+    <p>Every technique on the site mapped to the 14 ATT&amp;CK tactics, with two worked kill-chains.</p>
+  </div>
+  <div class="feature-card">
     <div class="fc-icon">📖</div>
     <h3><a href="glossary">Glossary</a></h3>
     <p>Plain-English definitions for the jargon in writeups and forums.</p>
