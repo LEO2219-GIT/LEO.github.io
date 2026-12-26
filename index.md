@@ -102,6 +102,11 @@ The parts of the site I use on every box — the process, the commands, the idea
     <p>Every nmap flag, scan type and NSE script I use — with copy-paste recipes.</p>
   </div>
   <div class="feature-card">
+    <div class="fc-icon">🛡️</div>
+    <h3><a href="nessus">Nessus guide</a></h3>
+    <p>The vulnerability scanner: editions, core concepts, scan templates and credentialed scanning.</p>
+  </div>
+  <div class="feature-card">
     <div class="fc-icon">🔌</div>
     <h3><a href="ports-and-services">Ports &amp; services</a></h3>
     <p>"I see port X, now what?" — the first move for every common service.</p>
