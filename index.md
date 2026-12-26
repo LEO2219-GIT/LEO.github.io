@@ -97,6 +97,11 @@ The parts of the site I use on every box — the process, the commands, the idea
     <p>The tools I actually reach for, and when I pick one over another.</p>
   </div>
   <div class="feature-card">
+    <div class="fc-icon">📡</div>
+    <h3><a href="nmap">Nmap reference</a></h3>
+    <p>Every nmap flag, scan type and NSE script I use — with copy-paste recipes.</p>
+  </div>
+  <div class="feature-card">
     <div class="fc-icon">🔌</div>
     <h3><a href="ports-and-services">Ports &amp; services</a></h3>
     <p>"I see port X, now what?" — the first move for every common service.</p>
